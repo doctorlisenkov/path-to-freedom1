@@ -73,7 +73,7 @@ window.APP_DATA = {
       title: 'Семья и родительские фигуры',
       description: 'Семейные сценарии и внутренние роли.',
       status: 'available',
-      items: [47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62]
+      items: [47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64]
     },
     {
       id: 'phase-5',
@@ -173,13 +173,21 @@ window.APP_DATA = {
       title: 'Внутренняя опора',
       description: 'Самооценка, внутренняя поддержка, взрослая позиция и действия из нового состояния.',
       status: 'available',
-      items: [200,201,202,203,204,205]
+      items: [200,201,202,203,204,205,206,207,208,210,211,212,213,214,215,216,217,218,219,220,221]
+    },
+    {
+      id: 'phase-energy',
+      title: 'Энергия',
+      description: 'Источники энергии.',
+      status: 'available',
+      items: [222]
     },
     {
       id: 'phase-17',
       title: 'Травма',
       description: 'Глубинные механизмы психики.',
-      status: 'planned'
+      status: 'available',
+      items: [223,224,225,226,227,228,229,230]
     },
     {
       id: 'phase-18',
@@ -248,7 +256,7 @@ window.APP_DATA = {
     { id: 47, title: 'Моя семья', link: 'https://t.me/c/3734713069/75', type: 'lecture' },
     { id: 48, title: 'Семейные паттерны', link: 'https://t.me/c/3734713069/76', type: 'lecture' },
     { id: 49, title: 'Перенос негатива', link: 'https://t.me/c/3734713069/77', type: 'material' },
-    { id: 50, title: 'Принятие и сочувствие', link: 'https://t.me/c/3734713069/79', type: 'podcast' },
+    { id: 50, title: 'Принятие и сочувствие', link: 'https://t.me/c/3734713069/79', type: 'meditation' },
     { id: 51, title: 'Встреча с родителями', link: 'https://t.me/c/3734713069/82', type: 'meditation' },
     { id: 52, title: 'Внутренний критик', link: 'https://t.me/c/3734713069/84', type: 'podcast' },
     { id: 53, title: 'Синдром хорошего ребенка', link: 'https://t.me/c/3734713069/85', type: 'podcast' },
@@ -400,12 +408,41 @@ window.APP_DATA = {
     { id: 202, title: 'Внутренний взрослый', link: 'https://t.me/c/3734713069/278', type: 'podcast' },
     { id: 203, title: 'Всё дело в тебе', link: 'https://t.me/c/3734713069/279', type: 'podcast' },
     { id: 204, title: 'Гармония и как её найти', link: 'https://t.me/c/3734713069/280', type: 'podcast' },
-    { id: 205, title: 'Ловушки, в которые мы себя загоняем', link: 'https://t.me/c/3734713069/281', type: 'podcast' }
+    { id: 205, title: 'Ловушки, в которые мы себя загоняем', link: 'https://t.me/c/3734713069/281', type: 'podcast' },
+
+    { id: 63, title: "Страх сепарации от родителей", link: "https://t.me/c/3734713069/116", type: "podcast" },
+    { id: 64, title: "Страх расставаться с людьми", link: "https://t.me/c/3734713069/117", type: "podcast" },
+    { id: 206, title: "Ты живешь или выживаешь", link: "https://t.me/c/3734713069/284", type: "podcast" },
+    { id: 207, title: "Чего вы боитесь", link: "https://t.me/c/3734713069/285", type: "podcast" },
+    { id: 208, title: "Сделай для себя что хочется", link: "https://t.me/c/3734713069/286", type: "podcast" },
+    { id: 210, title: "Не туши свой огонь", link: "https://t.me/c/3734713069/287", type: "podcast" },
+    { id: 211, title: "Деньги и эмоции", link: "https://t.me/c/3734713069/288", type: "podcast" },
+    { id: 212, title: "Для каждого возраста своя норма", link: "https://t.me/c/3734713069/289", type: "podcast" },
+    { id: 213, title: "Дай себе право менять решения", link: "https://t.me/c/3734713069/290", type: "podcast" },
+    { id: 214, title: "Душа", link: "https://t.me/c/3734713069/291", type: "podcast" },
+    { id: 215, title: "Кто решает", link: "https://t.me/c/3734713069/293", type: "podcast" },
+    { id: 216, title: "Срыв — не конец", link: "https://t.me/c/3734713069/294", type: "podcast" },
+    { id: 217, title: "Злость, которую вы держите", link: "https://t.me/c/3734713069/296", type: "podcast" },
+    { id: 218, title: "Первая победа — и вы застряли", link: "https://t.me/c/3734713069/297", type: "podcast" },
+    { id: 219, title: "Вы бросили пить — и вам стыдно уходить от друзей", link: "https://t.me/c/3734713069/298", type: "podcast" },
+    { id: 220, title: "Почему вас это до сих пор задевает", link: "https://t.me/c/3734713069/299", type: "podcast" },
+    { id: 221, title: "Рассказ: Правила Игры", link: "https://t.me/c/3734713069/300", type: "material" },
+    
+    { id: 222, title: "Основной источник энергии", link: "https://t.me/c/3734713069/301", type: "material" },
+    
+    { id: 223, title: "Травматичный опыт", link: "https://t.me/c/3734713069/308", type: "material" },
+    { id: 224, title: "Меня бросили", link: "https://t.me/c/3734713069/309", type: "material" },
+    { id: 225, title: "Со мной неправильно обошлись", link: "https://t.me/c/3734713069/311", type: "material" },
+    { id: 226, title: "Унижение и стыд", link: "https://t.me/c/3734713069/313", type: "material" },
+    { id: 227, title: "Отвергнутый", link: "https://t.me/c/3734713069/315", type: "material" },
+    { id: 228, title: "Меня предали", link: "https://t.me/c/3734713069/317", type: "material" },
+    { id: 229, title: "Как относиться к травме", link: "https://t.me/c/3734713069/320", type: "material" },
+    { id: 230, title: "Как справиться с травмой 4 способа", link: "https://t.me/c/3734713069/321", type: "material" }
 
   ],
 
   curated: {
-    meditations: [13,15,19,25,33,38,39,41,46,51],
+    meditations: [13,15,19,25,33,38,39,41,46,50,51],
     lectures: [17,26,31,47,48,100,148],
     practices: [20,21,22,23,24,103,105,107,109,115,117,119,120,127,149,179,198],
     addiction: [14,16,24,70,71,72,134,168,169,170,171,172,173,174,175,198],
