@@ -196,7 +196,7 @@ window.APP_DATA = {
       title: 'Травма',
       description: 'Глубинные механизмы психики.',
       status: 'available',
-      items: [223,224,225,226,227,228,229,230]
+      items: [223,224,225,226,227,228,229,230,231]
     },
     {
       id: 'phase-18',
@@ -436,21 +436,21 @@ window.APP_DATA = {
     { id: 219, title: "Вы бросили пить — и вам стыдно уходить от друзей", link: "https://t.me/c/3734713069/298", type: "podcast" },
     { id: 220, title: "Почему вас это до сих пор задевает", link: "https://t.me/c/3734713069/299", type: "podcast" },
     { id: 221, title: "Рассказ: Правила Игры", link: "https://t.me/c/3734713069/300", type: "material" },
-    { id: 222, title: "Основной источник энергии", link: "https://t.me/c/3734713069/301", type: "material" },
-    { id: 223, title: "Травматичный опыт", link: "https://t.me/c/3734713069/308", type: "material" },
-    { id: 224, title: "Меня бросили", link: "https://t.me/c/3734713069/309", type: "material" },
-    { id: 225, title: "Со мной неправильно обошлись", link: "https://t.me/c/3734713069/311", type: "material" },
-    { id: 226, title: "Унижение и стыд", link: "https://t.me/c/3734713069/313", type: "material" },
-    { id: 227, title: "Отвергнутый", link: "https://t.me/c/3734713069/315", type: "material" },
-    { id: 228, title: "Меня предали", link: "https://t.me/c/3734713069/317", type: "material" },
-    { id: 229, title: "Как относиться к травме", link: "https://t.me/c/3734713069/320", type: "material" },
-    { id: 230, title: "Как справиться с травмой 4 способа", link: "https://t.me/c/3734713069/321", type: "material" }
-
+    { id: 222, title: "Основной источник энергии", link: "https://t.me/c/3734713069/301", type: "podcast" },
+    { id: 223, title: "Травматичный опыт", link: "https://t.me/c/3734713069/308", type: "podcast" },
+    { id: 224, title: "Меня бросили", link: "https://t.me/c/3734713069/309", type: "podcast" },
+    { id: 225, title: "Со мной неправильно обошлись", link: "https://t.me/c/3734713069/311", type: "podcast" },
+    { id: 226, title: "Унижение и стыд", link: "https://t.me/c/3734713069/313", type: "podcast" },
+    { id: 227, title: "Отвергнутый", link: "https://t.me/c/3734713069/315", type: "podcast" },
+    { id: 228, title: "Меня предали", link: "https://t.me/c/3734713069/317", type: "podcastl" },
+    { id: 229, title: "Как относиться к травме", link: "https://t.me/c/3734713069/320", type: "podcast" },
+    { id: 230, title: "Как справиться с травмой 4 способа", link: "https://t.me/c/3734713069/321", type: "podcast" },
+    { id: 231, title: "Работа с травматическим опытом", link: "https://t.me/c/3734713069/322", type: "lecture" }
   ],
 
   curated: {
     meditations: [13,15,19,25,33,38,39,41,46,50,51],
-    lectures: [17,26,31,47,48,100,148],
+    lectures: [17,26,31,47,48,100,148,231],
     practices: [20,21,22,23,24,103,105,107,109,115,117,119,120,127,149,179,198],
     addiction: [14,16,24,70,71,72,134,168,169,170,171,172,173,174,175,198],
     materials: [30,32,40,49,118]
