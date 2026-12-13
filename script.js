@@ -59,6 +59,17 @@ const VIEW_META = {
     title: 'Работа с зависимостью',
     subtitle: 'Ответы на вопросы о зависимости, восстановлении, мотивации, кризисные моменты тяги и срывов.',
     theme: 'theme-start'
+  },
+  trauma: {
+    title: 'Работа с травмой',
+    subtitle: 'Материалы о травматичном опыте и способах справляться с его последствиями.',
+    theme: 'theme-trauma',
+    phaseId: 'phase-17'
+  },
+  energy: {
+    title: 'Работа с энергией',
+    theme: 'theme-path',
+    phaseId: 'phase-energy'
   }
 };
 
@@ -90,6 +101,17 @@ const ICONS = {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
       <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
       <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    </svg>`,
+
+  energy: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="m13 3-8 11h6l-1 7 9-11h-7l1-7Z"></path>
+    </svg>`,
+
+  trauma: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M12 3 5.5 6v5c0 4.5 2.8 7.7 6.5 10 3.7-2.3 6.5-5.5 6.5-10V6L12 3Z"></path>
+      <path d="M9 12h6m-3-3v6"></path>
     </svg>`,
 
   materials: `
@@ -180,21 +202,26 @@ function availablePhaseCard(phase, number) {
 function renderHome() {
   const sections = window.APP_DATA.sections || [];
   const hero = sections.find(section => section.id === 'full-path');
-  const secondary = sections.filter(section => section.id !== 'full-path');
-  const topTiles = secondary.slice(0, 4);
-  const bottomTile = secondary[4];
+  const secondary = sections.filter(section => section.kind === 'secondary');
+  const current = sections.find(section => section.kind === 'current');
 
   return `
     <section class="view-shell home-shell">
-      <section class="hero-card hero-card-simple clickable fade-up fade-1" data-view="full-path">
-        <div class="hero-card-text">
-          <h2>${escapeHtml(hero?.title || 'Основной маршрут')}</h2>
-          <p>${escapeHtml(hero?.description || '')}</p>
-        </div>
-      </section>
+      <div class="fade-up fade-1">
+        <button type="button" class="hero-card route-button clickable" data-view="full-path" aria-labelledby="route-title" aria-describedby="route-description">
+          <span>
+            <span class="route-title" id="route-title">${escapeHtml(hero?.title || 'Основной маршрут')}</span>
+            <span class="route-description" id="route-description">${escapeHtml(hero?.description || '')}</span>
+          </span>
+          <span class="route-action" aria-hidden="true">
+            <span class="route-action-label">Открыть</span>
+            <span class="route-arrow">→</span>
+          </span>
+        </button>
+      </div>
 
       <section class="secondary-grid fade-up fade-2">
-        ${topTiles.map(section => `
+        ${secondary.map(section => `
           <article class="mini-card clickable" data-view="${escapeHtml(section.id)}">
             <div class="mini-icon">${ICONS[section.id] || ''}</div>
             <div class="mini-title">${escapeHtml(section.title)}</div>
@@ -202,12 +229,13 @@ function renderHome() {
         `).join('')}
       </section>
 
-      ${bottomTile ? `
-        <section class="wide-tile-wrap fade-up fade-3">
-          <article class="mini-card mini-card-wide clickable" data-view="${escapeHtml(bottomTile.id)}">
-            <div class="mini-icon">${ICONS[bottomTile.id] || ''}</div>
-            <div class="mini-title">${escapeHtml(bottomTile.title)}</div>
-          </article>
+      ${current ? `
+        <section class="wide-tile-wrap current-topic fade-up fade-3" aria-labelledby="current-topic-title">
+          <h2 id="current-topic-title">Актуальное</h2>
+          <button type="button" class="mini-card mini-card-wide clickable" data-view="${escapeHtml(current.id)}">
+            <span class="mini-icon">${ICONS[current.id] || ''}</span>
+            <span class="mini-title">${escapeHtml(current.title)}</span>
+          </button>
         </section>
       ` : ''}
     </section>
@@ -280,7 +308,9 @@ function renderFullPath() {
 // =========================================================
 function renderCurated(viewId) {
   const curated = window.APP_DATA.curated || {};
-  const ids = curated[viewId] || [];
+  const phaseId = VIEW_META[viewId]?.phaseId;
+  const phase = phaseId && window.APP_DATA.phases?.find(entry => entry.id === phaseId);
+  const ids = phase?.items || curated[viewId] || [];
 
   const items = ids
     .map(id => ITEMS.get(id))

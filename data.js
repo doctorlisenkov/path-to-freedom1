@@ -11,8 +11,7 @@ window.APP_DATA = {
       id: 'full-path',
       title: 'Основной маршрут',
       kind: 'hero',
-      description: 'Внутренняя трансформация и осознание себя.',
-      cta: 'Открыть маршрут'
+      description: 'Рекомендую проходить с самого начала'
     },
     {
       id: 'meditations',
@@ -43,6 +42,16 @@ window.APP_DATA = {
       title: 'Материалы',
       kind: 'secondary',
       description: 'Таблицы, опоры и вспомогательные инструменты.'
+    },
+    {
+      id: 'trauma',
+      title: 'Работа с травмой',
+      kind: 'secondary'
+    },
+    {
+      id: 'energy',
+      title: 'Работа с энергией',
+      kind: 'current'
     }
   ],
 
@@ -427,9 +436,7 @@ window.APP_DATA = {
     { id: 219, title: "Вы бросили пить — и вам стыдно уходить от друзей", link: "https://t.me/c/3734713069/298", type: "podcast" },
     { id: 220, title: "Почему вас это до сих пор задевает", link: "https://t.me/c/3734713069/299", type: "podcast" },
     { id: 221, title: "Рассказ: Правила Игры", link: "https://t.me/c/3734713069/300", type: "material" },
-    
     { id: 222, title: "Основной источник энергии", link: "https://t.me/c/3734713069/301", type: "material" },
-    
     { id: 223, title: "Травматичный опыт", link: "https://t.me/c/3734713069/308", type: "material" },
     { id: 224, title: "Меня бросили", link: "https://t.me/c/3734713069/309", type: "material" },
     { id: 225, title: "Со мной неправильно обошлись", link: "https://t.me/c/3734713069/311", type: "material" },

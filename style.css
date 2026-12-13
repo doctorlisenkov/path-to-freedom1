@@ -795,18 +795,22 @@ body.theme-practices { --p1: 255, 178, 122; --p2: 255, 143, 163; --p3: 181, 156,
 body.theme-materials { --p1: 124, 196, 255; --p2: 94, 208, 192;  --p3: 142, 155, 255; --c: 124, 196, 255; }
 body.theme-start     { --p1: 255, 143, 163; --p2: 255, 178, 122; --p3: 181, 156, 255; --c: 255, 143, 163; }
 
+body.theme-trauma    { --p1: 242, 178, 201; --p2: 181, 156, 255; --p3: 124, 196, 255; --c: 242, 178, 201; }
+
 /* свечение фона чуть заметнее, но всё ещё воздушное */
 body::before { background: rgba(var(--p1), 0.22); transition: background 1.2s ease; }
 body::after  { background: rgba(var(--p2), 0.17); transition: background 1.2s ease; }
 .shell::before { background: rgba(var(--p3), 0.15); transition: background 1.2s ease; }
 
 /* цвет карточек на главной */
-[data-view="full-path"]  { --c: 142, 155, 255; }
+[data-view="full-path"],
+[data-view="energy"]     { --c: 142, 155, 255; }
 [data-view="meditations"] { --c: 94, 208, 192; }
 [data-view="lectures"]   { --c: 181, 156, 255; }
 [data-view="practices"]  { --c: 255, 178, 122; }
 [data-view="addiction"]  { --c: 255, 143, 163; }
 [data-view="materials"]  { --c: 124, 196, 255; }
+[data-view="trauma"]     { --c: 242, 178, 201; }
 
 .hero-card,
 .mini-card {
@@ -893,4 +897,99 @@ details.phase[open] {
   .chapter-transition { padding: 26px 16px 4px; }
   .chapter-transition-first { padding-top: 2px; }
   .chapter-transition-title { font-size: 19px; }
+}
+
+.route-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: var(--text);
+  text-align: left;
+}
+
+.hero-card.route-button {
+  border-color: rgba(var(--c), 0.55);
+  box-shadow: 0 12px 32px -14px rgba(var(--c), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.route-title,
+.route-description {
+  display: block;
+}
+
+.route-title {
+  font-size: clamp(18px, 4vw, 23px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.route-description {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.route-action {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  justify-self: end;
+  width: 100px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--c), 0.42);
+  border-radius: 999px;
+  background: rgba(var(--c), 0.15);
+  color: var(--text);
+}
+
+.route-action-label {
+  position: absolute;
+  left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.route-arrow {
+  width: 34px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-action {
+    animation: route-action-toggle 10s ease-in-out infinite;
+  }
+
+  .route-action-label {
+    animation: route-action-label-toggle 10s ease-in-out infinite;
+  }
+
+  @keyframes route-action-toggle {
+    0%, 12%, 100% { width: 36px; }
+    18%, 94% { width: 100px; }
+  }
+
+  @keyframes route-action-label-toggle {
+    0%, 18%, 94%, 100% { opacity: 0; }
+    21%, 91% { opacity: 1; }
+  }
+}
+
+.current-topic h2 {
+  margin: 0 4px 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.current-topic .mini-card {
+  width: 100%;
 }
